@@ -1,4 +1,5 @@
 import os
+import argparse
 from dotenv import load_dotenv
 from google import genai
 
@@ -8,8 +9,22 @@ def main():
     if api_key == None:
         raise RuntimeError("couldn't fetch API key.")
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(model="gemini-2.5-flash", contents='Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.')
-    print(f"response.text: {response.text}")
+
+    # get the command-line arguments
+    parser = argparse.ArgumentParser(description="Chatbot")
+    parser.add_argument("user_prompt", type=str, help="User prompt")
+    args = parser.parse_args().user_prompt
+
+    response = client.models.generate_content(model="gemini-2.5-flash", contents=args)
+    # print(f"response.text: {response.text}")
+    metadata = response.usage_metadata
+    if metadata is not None:
+        print(f"Prompt tokens: {metadata.prompt_token_count}")
+        print(f"Response tokens: {metadata.candidates_token_count}")
+        print(f"response.text: {response.text}")
+    else:
+        # print("Problem obtaining metadata.")
+        raise RuntimeError("Problem obtaining metadata.")
 
 if __name__ == "__main__":
     main()
