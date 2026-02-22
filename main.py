@@ -2,6 +2,7 @@ import os
 import argparse
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 def main():
     load_dotenv()
@@ -13,14 +14,18 @@ def main():
     # get the command-line arguments
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
-    args = parser.parse_args().user_prompt
-
-    response = client.models.generate_content(model="gemini-2.5-flash", contents=args)
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+    # args = parser.parse_args().user_prompt
+    args = parser.parse_args()
+    messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
+    response = client.models.generate_content(model="gemini-2.5-flash", contents=messages)
     # print(f"response.text: {response.text}")
     metadata = response.usage_metadata
     if metadata is not None:
-        print(f"Prompt tokens: {metadata.prompt_token_count}")
-        print(f"Response tokens: {metadata.candidates_token_count}")
+        if args.verbose:
+            print(f"User prompt: {args.user_prompt}")
+            print(f"Prompt tokens: {metadata.prompt_token_count}")
+            print(f"Response tokens: {metadata.candidates_token_count}")
         print(f"response.text: {response.text}")
     else:
         # print("Problem obtaining metadata.")
