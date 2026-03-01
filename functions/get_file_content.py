@@ -1,7 +1,24 @@
 # get_file_content.py
 
 import os
+from google.genai import types
 from config import FILE_SIZE_LIMIT
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Opens a file in a specified directory relative to the working directory, providing file contents",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File to open",
+            ),
+        },
+    ),
+)
+
 
 def get_file_content(working_directory, file_path):
 	result = ""
