@@ -42,6 +42,7 @@ def write_file(working_directory, file_path, content):
 
 				# os.makedirs(full_path, mode=0o777, exist_ok=True)
 				os.makedirs(just_the_folder, mode=0o777, exist_ok=True)
+				print(f"Writing to {full_path}")
 				with open(full_path, "w") as f:
 					f.write(content)
 				result = f'Successfully wrote to "{file_path}" ({len(content)} characters written)'

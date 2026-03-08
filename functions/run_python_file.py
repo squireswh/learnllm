@@ -42,6 +42,7 @@ def run_python_file(working_directory, file_path, args=None):
 		if valid_target_dir:
 			if os.path.isfile(full_path):
 				if file_path.endswith(".py"):
+					print(f"Running {file_path}")
 					command = ["python", full_path]
 					if not args==None:
 						command.extend(args)

@@ -1,3 +1,4 @@
 # config.py
 
 FILE_SIZE_LIMIT = 10000
+NUM_ITERS=20
